@@ -132,6 +132,22 @@ FROM pg_catalog.pg_statio_user_tables
 ORDER BY pg_total_relation_size(relid) DESC;
 ```
 
+### 応用
+
+```sql
+-- 重複したら更新する(更新する列を指定)
+INSERT INTO company (company_code, company_name, created_at, updated_at)
+VALUES ('12345', 'サンプル会社', NOW(), NOW())
+ON CONFLICT (company_code)
+DO UPDATE SET company_name = EXCLUDED.company_name, updated_at = NOW();
+
+-- 重複したら何もしない(すでにあれば、そのまま残す)
+INSERT INTO company (company_code, company_name, created_at, updated_at)
+VALUES ('12345', 'サンプル会社', NOW(), NOW())
+ON CONFLICT (company_code)
+DO NOTHING;
+```
+
 ### 便利系
 
 ```sql
